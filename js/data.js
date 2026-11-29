@@ -38,6 +38,10 @@ export async function loadData(forceNetwork = false) {
     state.CARD_CATALOG = cardsData.cards || [];
     state.VENDOR_DB = vendorsData.vendors || [];
     state.DATA_META = cardsData.meta || {};
+    try {
+      const rulesRes = await fetch('rules.json' + bust);
+      if (rulesRes.ok) state.RULES = await rulesRes.json();
+    } catch { /* optimizer falls back to curated recs */ }
 
     saveS('sr_last_refresh', Date.now());
     const discDate = document.getElementById('disc-date');

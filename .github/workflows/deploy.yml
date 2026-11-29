@@ -22,7 +22,7 @@ jobs:
 
       - name: Write build info
         run: |
-          echo "{\"version\":\"4.2\",\"built\":\"$(date -u '+%b %d %H:%M UTC')\"}" > build-info.json
+          echo "{\"version\":\"4.3\",\"built\":\"$(date -u '+%b %d %H:%M UTC')\"}" > build-info.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

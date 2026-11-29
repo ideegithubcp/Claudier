@@ -1,16 +1,17 @@
 import { checkAutoRefresh, refreshData } from './data.js';
 import { switchTab, showToast, openDisclaimer, closeDisclaimer, closeBanner, startClock, startMascot, initKeyboardHandlers, initPWAInstall, showOnboardingIfNew, initVisitorCount, loadBuildInfo, openAbout, closeAbout } from './ui.js';
-import { lookup, clearSearch, onInput, selectSug, quickPick, logCardTap } from './search.js';
-import { renderStatsPanel } from './stats.js';
+import { lookup, clearSearch, onInput, selectSug, quickPick, logCardTap, rerankForAmount } from './search.js';
+import { renderStatsPanel, setChoiceUI, toggleActivatedUI, markKeepAliveUI } from './stats.js';
 import { startGPS, searchPlacesByText, nearbyPick } from './places.js';
-import { renderWallet, setWalletFilter, removeCard, openModal, closeModal, modalOverlayClick, filterCardOptions, toggleCardSelect, saveModalCards, openCustomModal, editCustomCard, closeCustomModal, customOverlayClick, toggleCustomCat, saveCustomCard, exportWallet, importWallet, clearTaps } from './wallet.js';
+import { renderWallet, setWalletFilter, removeCard, openModal, closeModal, modalOverlayClick, filterCardOptions, toggleCardSelect, saveModalCards, openCustomModal, editCustomCard, closeCustomModal, customOverlayClick, toggleCustomCat, saveCustomCard, exportWallet, importWallet, clearTaps, toggleCardMeta } from './wallet.js';
 import { openEditModal, closeEditModal, editOverlayClick, toggleEditCat, saveCardEdit, clearCardEdit } from './overrides.js';
 import { initGenie, openGenie, closeGenie, genieAsk, genieChip } from './genie.js';
 
 // Expose all functions called from HTML onclick attributes
 Object.assign(window, {
   switchTab, showToast, openDisclaimer, closeDisclaimer, closeBanner, openAbout, closeAbout,
-  lookup, clearSearch, onInput, selectSug, quickPick, renderStatsPanel,
+  lookup, clearSearch, onInput, selectSug, quickPick, renderStatsPanel, rerankForAmount,
+  setChoiceUI, toggleActivatedUI, markKeepAliveUI, toggleCardMeta,
   startGPS, searchPlacesByText, nearbyPick,
   refreshData,
   renderWallet, setWalletFilter, removeCard,

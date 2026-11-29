@@ -1,0 +1,841 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-11-29",
+    "note": "Machine-readable earn rules used by js/engine.js to rank wallet cards. Rates are % cash back or points per $; points are converted to cents with the currency's cpp. Verify against issuer terms \u2014 they change."
+  },
+  "currencies": {
+    "cash": {
+      "label": "cash back",
+      "cpp": 1.0
+    },
+    "MR": {
+      "label": "Amex MR",
+      "cpp": 1.0
+    },
+    "UR": {
+      "label": "Chase UR",
+      "cpp": 1.0,
+      "boost": {
+        "ifWallet": [
+          "chase_csr",
+          "chase_csp"
+        ],
+        "cpp": 1.5,
+        "why": "transferable with a Sapphire card"
+      }
+    },
+    "TYP": {
+      "label": "Citi TYP",
+      "cpp": 1.0
+    },
+    "WF": {
+      "label": "WF Rewards",
+      "cpp": 1.0
+    },
+    "BILT": {
+      "label": "Bilt Points",
+      "cpp": 1.25
+    },
+    "none": {
+      "label": "no rewards",
+      "cpp": 0
+    }
+  },
+  "tagLabels": {
+    "Dining": "Restaurants",
+    "FastFood": "Fast food",
+    "Grocery": "Grocery stores",
+    "Superstore": "Superstores",
+    "Wholesale": "Wholesale clubs",
+    "Costco": "Costco",
+    "CostcoGas": "Costco gas",
+    "Gas": "Gas / EV",
+    "Travel": "Travel",
+    "Airline": "Flights",
+    "Hotel": "Hotels",
+    "CarRental": "Car rental",
+    "Transit": "Transit",
+    "Rideshare": "Rideshare",
+    "Streaming": "Streaming",
+    "Utilities": "Utilities",
+    "HomeUtilities": "Home utilities",
+    "InternetTV": "TV / internet",
+    "Wireless": "Cell phone",
+    "Shopping": "Shopping",
+    "OnlineShopping": "Online shopping",
+    "Amazon": "Amazon",
+    "WholeFoods": "Whole Foods",
+    "Apple": "Apple",
+    "AppleMerchant": "Apple Card partner",
+    "HomeImprovement": "Home improvement",
+    "Electronics": "Electronics",
+    "DepartmentStore": "Department stores",
+    "SportingGoods": "Sporting goods",
+    "Drugstore": "Drugstores",
+    "Entertainment": "Entertainment",
+    "Fitness": "Gyms / fitness",
+    "MovieTheater": "Movie theaters",
+    "Furniture": "Furniture",
+    "Clothing": "Clothing",
+    "ATT": "AT&T"
+  },
+  "rotating": {
+    "discover": {
+      "2026-Q1": [
+        "Grocery",
+        "Wholesale",
+        "Streaming"
+      ],
+      "2026-Q2": [
+        "Dining",
+        "HomeImprovement"
+      ],
+      "2026-Q3": [
+        "Gas",
+        "Transit",
+        "Airline",
+        "Drugstore"
+      ],
+      "2026-Q4": [
+        "Entertainment",
+        "MovieTheater",
+        "Dining",
+        "Utilities",
+        "HomeUtilities",
+        "InternetTV"
+      ]
+    }
+  },
+  "choices": {
+    "usb_five": [
+      {
+        "id": "fastfood",
+        "label": "Fast food",
+        "tags": [
+          "FastFood"
+        ]
+      },
+      {
+        "id": "homeutil",
+        "label": "Home utilities",
+        "tags": [
+          "HomeUtilities"
+        ]
+      },
+      {
+        "id": "tvnet",
+        "label": "TV, internet & streaming",
+        "tags": [
+          "InternetTV",
+          "Streaming"
+        ]
+      },
+      {
+        "id": "dept",
+        "label": "Department stores",
+        "tags": [
+          "DepartmentStore"
+        ]
+      },
+      {
+        "id": "cell",
+        "label": "Cell phone providers",
+        "tags": [
+          "Wireless"
+        ]
+      },
+      {
+        "id": "electronics",
+        "label": "Electronics stores",
+        "tags": [
+          "Electronics"
+        ]
+      },
+      {
+        "id": "sporting",
+        "label": "Sporting goods stores",
+        "tags": [
+          "SportingGoods"
+        ]
+      },
+      {
+        "id": "movies",
+        "label": "Movie theaters",
+        "tags": [
+          "MovieTheater"
+        ]
+      },
+      {
+        "id": "gym",
+        "label": "Gyms / fitness centers",
+        "tags": [
+          "Fitness"
+        ]
+      },
+      {
+        "id": "ground",
+        "label": "Ground transportation",
+        "tags": [
+          "Transit",
+          "Rideshare"
+        ]
+      },
+      {
+        "id": "furniture",
+        "label": "Furniture stores",
+        "tags": [
+          "Furniture"
+        ]
+      },
+      {
+        "id": "clothing",
+        "label": "Select clothing stores",
+        "tags": [
+          "Clothing"
+        ]
+      }
+    ],
+    "usb_two": [
+      {
+        "id": "gas",
+        "label": "Gas & EV charging",
+        "tags": [
+          "Gas"
+        ]
+      },
+      {
+        "id": "dining",
+        "label": "Restaurants",
+        "tags": [
+          "Dining",
+          "FastFood"
+        ]
+      },
+      {
+        "id": "grocery",
+        "label": "Grocery stores",
+        "tags": [
+          "Grocery"
+        ]
+      }
+    ],
+    "bofa_three": [
+      {
+        "id": "gas",
+        "label": "Gas & EV charging",
+        "tags": [
+          "Gas"
+        ]
+      },
+      {
+        "id": "online",
+        "label": "Online shopping, cable, internet, phone, streaming",
+        "tags": [
+          "OnlineShopping",
+          "Amazon",
+          "InternetTV",
+          "Wireless",
+          "Streaming"
+        ]
+      },
+      {
+        "id": "dining",
+        "label": "Dining",
+        "tags": [
+          "Dining",
+          "FastFood"
+        ]
+      },
+      {
+        "id": "travel",
+        "label": "Travel",
+        "tags": [
+          "Travel",
+          "Airline",
+          "Hotel",
+          "CarRental"
+        ]
+      },
+      {
+        "id": "drug",
+        "label": "Drugstores & pharmacies",
+        "tags": [
+          "Drugstore"
+        ]
+      },
+      {
+        "id": "home",
+        "label": "Home improvement & furnishings",
+        "tags": [
+          "HomeImprovement",
+          "Furniture"
+        ]
+      }
+    ],
+    "citi_cc_top": [
+      {
+        "id": "dining",
+        "label": "Restaurants",
+        "tags": [
+          "Dining",
+          "FastFood"
+        ]
+      },
+      {
+        "id": "grocery",
+        "label": "Grocery stores",
+        "tags": [
+          "Grocery"
+        ]
+      },
+      {
+        "id": "gas",
+        "label": "Gas & EV",
+        "tags": [
+          "Gas"
+        ]
+      },
+      {
+        "id": "travel",
+        "label": "Select travel",
+        "tags": [
+          "Airline",
+          "Hotel",
+          "CarRental"
+        ]
+      },
+      {
+        "id": "transit",
+        "label": "Select transit",
+        "tags": [
+          "Transit",
+          "Rideshare"
+        ]
+      },
+      {
+        "id": "stream",
+        "label": "Select streaming",
+        "tags": [
+          "Streaming"
+        ]
+      },
+      {
+        "id": "drug",
+        "label": "Drugstores",
+        "tags": [
+          "Drugstore"
+        ]
+      },
+      {
+        "id": "home",
+        "label": "Home improvement",
+        "tags": [
+          "HomeImprovement"
+        ]
+      },
+      {
+        "id": "gym",
+        "label": "Fitness clubs",
+        "tags": [
+          "Fitness"
+        ]
+      },
+      {
+        "id": "live",
+        "label": "Live entertainment",
+        "tags": [
+          "Entertainment"
+        ]
+      }
+    ]
+  },
+  "defaultChoices": {
+    "usb_cash": {
+      "five": [
+        "homeutil",
+        "tvnet"
+      ],
+      "two": "dining"
+    },
+    "bofa_custom": {
+      "three": "home"
+    },
+    "citi_cc": {
+      "top": "grocery"
+    },
+    "discover": {
+      "activated": {}
+    }
+  },
+  "cards": {
+    "amex_gold": {
+      "currency": "MR",
+      "network": "Amex",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Dining",
+            "FastFood"
+          ],
+          "rate": 4,
+          "cap": {
+            "amount": 50000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "Grocery"
+          ],
+          "notOn": [
+            "Superstore",
+            "Wholesale"
+          ],
+          "rate": 4,
+          "cap": {
+            "amount": 25000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "Airline"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "amex_bce": {
+      "currency": "cash",
+      "network": "Amex",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Grocery"
+          ],
+          "notOn": [
+            "Superstore",
+            "Wholesale"
+          ],
+          "rate": 3,
+          "cap": {
+            "amount": 6000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "OnlineShopping",
+            "Amazon"
+          ],
+          "rate": 3,
+          "cap": {
+            "amount": 6000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "Gas"
+          ],
+          "notOn": [
+            "CostcoGas"
+          ],
+          "rate": 3,
+          "cap": {
+            "amount": 6000,
+            "period": "year"
+          }
+        }
+      ]
+    },
+    "bofa_custom": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 1,
+      "rules": [
+        {
+          "kind": "choice",
+          "slot": "three",
+          "options": "bofa_three",
+          "rate": 3,
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "pool": "bofa"
+          }
+        },
+        {
+          "on": [
+            "Grocery",
+            "Wholesale"
+          ],
+          "rate": 2,
+          "cap": {
+            "amount": 2500,
+            "period": "quarter",
+            "pool": "bofa"
+          }
+        }
+      ]
+    },
+    "apple": {
+      "currency": "cash",
+      "network": "Mastercard",
+      "base": 2,
+      "baseNote": "with Apple Pay (1% with the physical card)",
+      "rules": [
+        {
+          "on": [
+            "Apple",
+            "AppleMerchant"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "wf_active": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 2,
+      "rules": []
+    },
+    "wf_auto": {
+      "currency": "WF",
+      "network": "Visa",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Travel",
+            "Airline",
+            "Hotel",
+            "CarRental",
+            "Gas",
+            "Transit",
+            "Rideshare",
+            "Streaming",
+            "Wireless"
+          ],
+          "notOn": [
+            "CostcoGas"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "bilt_blue": {
+      "currency": "BILT",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": []
+    },
+    "citi_costco": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "CostcoGas"
+          ],
+          "rate": 5,
+          "cap": {
+            "amount": 7000,
+            "period": "year",
+            "pool": "costco_gas"
+          }
+        },
+        {
+          "on": [
+            "Gas"
+          ],
+          "rate": 4,
+          "cap": {
+            "amount": 7000,
+            "period": "year",
+            "pool": "costco_gas"
+          }
+        },
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Travel",
+            "Airline",
+            "Hotel",
+            "CarRental"
+          ],
+          "rate": 3
+        },
+        {
+          "on": [
+            "Costco"
+          ],
+          "rate": 2
+        }
+      ]
+    },
+    "citi_cc": {
+      "currency": "TYP",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "kind": "top",
+          "slot": "top",
+          "options": "citi_cc_top",
+          "rate": 5,
+          "cap": {
+            "amount": 500,
+            "period": "month"
+          }
+        }
+      ]
+    },
+    "citi_att": {
+      "currency": "TYP",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Gas"
+          ],
+          "notOn": [
+            "CostcoGas",
+            "Wholesale"
+          ],
+          "rate": 3
+        },
+        {
+          "on": [
+            "Grocery"
+          ],
+          "notOn": [
+            "Superstore",
+            "Wholesale"
+          ],
+          "rate": 2
+        },
+        {
+          "on": [
+            "ATT"
+          ],
+          "rate": 2
+        }
+      ],
+      "threshold": {
+        "spend": 1000,
+        "period": "month",
+        "credit": 20,
+        "label": "$20 credit at $1,000/cycle"
+      }
+    },
+    "citi_simp": {
+      "currency": "none",
+      "network": "Mastercard",
+      "base": 0,
+      "rules": [],
+      "role": "0% financing \u2014 no rewards"
+    },
+    "cfu": {
+      "currency": "UR",
+      "network": "Visa",
+      "base": 1.5,
+      "rules": [
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Drugstore"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "chase_amazon": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Amazon",
+            "WholeFoods"
+          ],
+          "rate": 5
+        },
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Gas",
+            "Transit",
+            "Rideshare"
+          ],
+          "notOn": [
+            "CostcoGas"
+          ],
+          "rate": 2
+        }
+      ]
+    },
+    "ashley": {
+      "currency": "none",
+      "network": "Mastercard",
+      "base": 0,
+      "rules": [],
+      "role": "Store financing \u2014 no rewards"
+    },
+    "sams": {
+      "currency": "cash",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Gas"
+          ],
+          "notOn": [
+            "CostcoGas"
+          ],
+          "rate": 5,
+          "cap": {
+            "amount": 6000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Travel",
+            "Airline",
+            "Hotel"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "amazon_store": {
+      "currency": "cash",
+      "network": "Store",
+      "base": 0,
+      "onlyAt": [
+        "Amazon"
+      ],
+      "rules": [
+        {
+          "on": [
+            "Amazon"
+          ],
+          "rate": 5
+        }
+      ]
+    },
+    "dcu": {
+      "currency": "none",
+      "network": "Visa",
+      "base": 0,
+      "rules": [],
+      "role": "Low-rate card \u2014 no rewards"
+    },
+    "discover": {
+      "currency": "cash",
+      "network": "Discover",
+      "base": 1,
+      "rules": [
+        {
+          "kind": "rotating",
+          "calendar": "discover",
+          "rate": 5,
+          "activation": true,
+          "cap": {
+            "amount": 1500,
+            "period": "quarter"
+          }
+        }
+      ]
+    },
+    "c1_qs": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 1.5,
+      "rules": []
+    },
+    "usb_shield": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 0,
+      "rules": [],
+      "role": "0% intro APR \u2014 rewards only on prepaid travel via U.S. Bank portal"
+    },
+    "usb_cash": {
+      "currency": "cash",
+      "network": "Visa",
+      "base": 1,
+      "rules": [
+        {
+          "kind": "choice",
+          "slot": "five",
+          "options": "usb_five",
+          "rate": 5,
+          "cap": {
+            "amount": 2000,
+            "period": "quarter"
+          }
+        },
+        {
+          "kind": "choice",
+          "slot": "two",
+          "options": "usb_two",
+          "rate": 2
+        }
+      ]
+    },
+    "sams_mc": {
+      "currency": "cash",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Gas"
+          ],
+          "notOn": [
+            "CostcoGas"
+          ],
+          "rate": 5,
+          "cap": {
+            "amount": 6000,
+            "period": "year"
+          }
+        },
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Travel",
+            "Airline",
+            "Hotel"
+          ],
+          "rate": 3
+        }
+      ]
+    }
+  },
+  "merchantRules": {
+    "costco": {
+      "acceptsOnly": [
+        "Visa"
+      ],
+      "why": "Costco warehouses take only Visa credit cards"
+    }
+  }
+}

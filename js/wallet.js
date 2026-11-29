@@ -3,6 +3,7 @@ import { loadS, saveS } from './storage.js';
 import { showToast, escHtml, escAttr } from './ui.js';
 import { fuzzyScore, norm, buildQuick } from './search.js';
 import { CC_CATS, applyOverrides, allWalletCards } from './cards.js';
+import { setCardMeta } from './optimize.js';
 
 export { applyOverrides, allWalletCards };
 
@@ -66,17 +67,23 @@ export function renderWallet() {
   if (!filtered.length) html += `<div style="text-align:center;padding:2rem;color:var(--muted);font-size:13px;">No cards match this filter.</div>`;
   filtered.forEach(c => {
     const isCustom = !!c.custom;
-    const editOnClick = isCustom ? `editCustomCard('${escAttr(c.id)}')` : `openEditModal('${escAttr(c.id)}')`;
-    html += `<div class="my-card-item" role="listitem">
+    const editOnClick = isCustom ? `editCustomCard('${escAttr(c.id)}')` : `openEditModal('${escAttr(c.baseId || c.id)}')`;
+    const m = c.meta || {};
+    html += `<div class="my-card-item ${m.retired ? 'retired' : ''}" role="listitem">
       <div class="mc-header">
         <div class="mc-dot" style="background:${c.color || '#8A8FA8'}"></div>
-        <div class="mc-name">${escHtml(c.name)}</div>
+        <div class="mc-name">${escHtml(c.name)}${m.owner ? ` <span class="owner-badge">${escHtml(m.owner)}</span>` : ''}</div>
         ${isCustom ? '<span class="mc-custom-badge">Custom</span>' : ''}
         <div class="mc-af">${c.af ? '$' + c.af + '/yr' : 'No fee'}</div>
         <button class="mc-edit" onclick="${editOnClick}" aria-label="Edit ${escAttr(c.name)}">✏</button>
         <button class="mc-remove" onclick="removeCard('${escAttr(c.id)}','${isCustom ? 'custom' : 'catalog'}')" aria-label="Remove ${escAttr(c.name)}">×</button>
       </div>
       <div class="mc-cats">${(c.cats || []).map(x => `<span class="mc-cat">${escHtml(x)}</span>`).join('')}</div>
+      <div class="mc-meta">
+        <button type="button" class="meta-chip ${m.owner ? 'on' : ''}" onclick="toggleCardMeta('${escAttr(c.id)}','owner')">👤 ${escHtml(m.owner || 'Owner')}</button>
+        <button type="button" class="meta-chip ${m.keepAlive ? 'on' : ''}" onclick="toggleCardMeta('${escAttr(c.id)}','keepAlive')">🔁 Keep active</button>
+        <button type="button" class="meta-chip ${m.retired ? 'on warn' : ''}" onclick="toggleCardMeta('${escAttr(c.id)}','retired')">⏸ ${m.retired ? 'Retired' : 'Retire'}</button>
+      </div>
       <div class="mc-tip">
         ${state.cardOverrides[c.id]?.earn ? '<span style="font-size:10px;color:var(--accent2);background:rgba(123,110,246,.12);padding:2px 7px;border-radius:99px;margin-bottom:5px;display:inline-block;">✏ Edited</span><br>' : ''}
         ${escHtml(getCardTip(c))}
@@ -86,6 +93,19 @@ export function renderWallet() {
   html += `</div>`;
   body.innerHTML = html;
   updateWalletBadge();
+}
+
+const OWNERS = ['', 'Deepak', 'Vimala'];
+export function toggleCardMeta(id, key) {
+  const m = state.cardMeta[id] || {};
+  if (key === 'owner') {
+    const known = [...new Set([...OWNERS, ...Object.values(state.cardMeta).map(x => x.owner).filter(Boolean)])];
+    setCardMeta(id, { owner: known[(known.indexOf(m.owner || '') + 1) % known.length] });
+  } else {
+    setCardMeta(id, { [key]: !m[key] });
+  }
+  renderWallet(); buildQuick();
+  if (key === 'retired') showToast(state.cardMeta[id]?.retired ? 'Card retired — no longer recommended' : 'Card active again');
 }
 
 export function setWalletFilter(f) { state.walletFilter = f; renderWallet(); }
@@ -240,7 +260,7 @@ export function clearTaps() {
 }
 
 export function exportWallet() {
-  const payload = { version: '1.0', exportedAt: new Date().toISOString(), myCardIds: state.myCardIds, customCards: state.customCards, disclaimer: 'SwipeRight wallet backup.' };
+  const payload = { version: '1.1', exportedAt: new Date().toISOString(), myCardIds: state.myCardIds, customCards: state.customCards, cardMeta: state.cardMeta, choices: state.choices, keepAlive: state.keepAlive, disclaimer: 'SwipeRight wallet backup.' };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -263,6 +283,9 @@ export function importWallet(e) {
       state.customCards = data.customCards || [];
       saveS('sr_wallet', state.myCardIds);
       saveS('sr_custom', state.customCards);
+      if (data.cardMeta) { state.cardMeta = data.cardMeta; saveS('sr_card_meta', state.cardMeta); }
+      if (data.choices) { state.choices = data.choices; saveS('sr_choices', state.choices); }
+      if (data.keepAlive) { state.keepAlive = data.keepAlive; saveS('sr_keepalive', state.keepAlive); }
       state.modalSelected = new Set(state.myCardIds);
       renderWallet(); buildQuick();
       showToast(`✓ Imported ${state.myCardIds.length + state.customCards.length} cards`, 'success');
