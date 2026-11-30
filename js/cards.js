@@ -19,7 +19,20 @@ export function applyOverrides(c) {
   };
 }
 
-export function allWalletCards() {
-  const catalog = state.CARD_CATALOG.filter(c => state.myCardIds.includes(c.id)).map(applyOverrides);
-  return [...catalog, ...state.customCards];
+// Wallet ids may carry an instance suffix ("c1_qs#vimala") so the same product
+// can be held twice (e.g. you + spouse). baseId is the catalog id.
+export function baseIdOf(id) { return String(id).split('#')[0]; }
+
+export function allWalletCards({ includeRetired = true } = {}) {
+  const out = [];
+  for (const id of state.myCardIds) {
+    const c = state.CARD_CATALOG.find(x => x.id === baseIdOf(id));
+    if (!c) continue;
+    out.push({ ...applyOverrides(c), id, baseId: c.id, meta: state.cardMeta[id] || {} });
+  }
+  for (const c of state.customCards) out.push({ ...c, baseId: c.id, meta: state.cardMeta[c.id] || {} });
+  return includeRetired ? out : out.filter(c => !c.meta.retired);
 }
+
+// Cards that should drive recommendations (retired cards excluded)
+export function activeWalletCards() { return allWalletCards({ includeRetired: false }); }

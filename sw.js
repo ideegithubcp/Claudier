@@ -1,11 +1,12 @@
-const CACHE = 'swiperight-v15';
+const CACHE = 'swiperight-v16';
 const ASSETS = [
   '/', '/index.html', '/app.css', '/manifest.json',
-  '/cards.json', '/vendors.json',
+  '/cards.json', '/vendors.json', '/rules.json',
   '/icon-192.png', '/icon-512.png',
   '/js/app.js', '/js/config.js', '/js/storage.js', '/js/state.js',
   '/js/cards.js', '/js/data.js', '/js/search.js', '/js/places.js',
   '/js/wallet.js', '/js/overrides.js', '/js/ui.js', '/js/stats.js',
+  '/js/engine.js', '/js/optimize.js',
 ];
 
 // Install — cache all assets
@@ -68,7 +69,8 @@ self.addEventListener('message', e => {
     caches.open(CACHE).then(cache => {
       Promise.all([
         fetch('/cards.json').then(r => r.ok ? cache.put('/cards.json', r) : null),
-        fetch('/vendors.json').then(r => r.ok ? cache.put('/vendors.json', r) : null)
+        fetch('/vendors.json').then(r => r.ok ? cache.put('/vendors.json', r) : null),
+        fetch('/rules.json').then(r => r.ok ? cache.put('/rules.json', r) : null)
       ]).then(() => {
         self.clients.matchAll().then(clients =>
           clients.forEach(c => c.postMessage({ type: 'DATA_REFRESHED' }))

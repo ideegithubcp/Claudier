@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.0.0",
-    "lastUpdated": "2026-06-22"
+    "version": "1.1.0",
+    "lastUpdated": "2026-11-29"
   },
   "vendors": [
     {
@@ -52,6 +52,9 @@
           "earn": "4x MR",
           "why": "Strong grocery alt"
         }
+      ],
+      "tags": [
+        "WholeFoods"
       ]
     },
     {
@@ -69,20 +72,13 @@
           "why": "5% back on Walmart.com orders including grocery pickup"
         },
         {
-          "card": "Amex Gold",
-          "earn": "4x MR",
-          "why": "Walmart codes as supermarket"
-        },
-        {
-          "card": "Amex Blue Cash Preferred",
-          "earn": "6% cash back",
-          "why": "6% at supermarkets"
-        },
-        {
           "card": "Wells Fargo Active Cash",
           "earn": "2% cash back",
-          "why": "Flat-rate catch-all"
+          "why": "Walmart codes as a superstore, not a supermarket \u2014 most grocery bonuses (Amex, Citi, Discover) exclude it"
         }
+      ],
+      "tags": [
+        "Superstore"
       ]
     },
     {
@@ -194,6 +190,9 @@
           "earn": "2% cash back",
           "why": "Best in-store flat-rate"
         }
+      ],
+      "tags": [
+        "Superstore"
       ]
     },
     {
@@ -224,6 +223,10 @@
           "earn": "1.5% cash back",
           "why": "Fallback option"
         }
+      ],
+      "tags": [
+        "Costco",
+        "Wholesale"
       ]
     },
     {
@@ -249,6 +252,9 @@
           "earn": "1.5% cash back",
           "why": "General fallback"
         }
+      ],
+      "tags": [
+        "Wholesale"
       ]
     },
     {
@@ -280,6 +286,10 @@
           "earn": "2% cash back",
           "why": "Fallback without Prime"
         }
+      ],
+      "tags": [
+        "Amazon",
+        "OnlineShopping"
       ]
     },
     {
@@ -331,6 +341,9 @@
           "earn": "5% if chosen",
           "why": "5% if drugstores is top category"
         }
+      ],
+      "tags": [
+        "AppleMerchant"
       ]
     },
     {
@@ -380,6 +393,9 @@
           "earn": "3-5.25%",
           "why": "Choose home improvement at BofA"
         }
+      ],
+      "tags": [
+        "HomeImprovement"
       ]
     },
     {
@@ -406,6 +422,9 @@
           "earn": "2% cash back",
           "why": "Flat-rate catch-all"
         }
+      ],
+      "tags": [
+        "HomeImprovement"
       ]
     },
     {
@@ -431,13 +450,15 @@
           "earn": "2% cash back",
           "why": "Flat-rate for in-store"
         }
+      ],
+      "tags": [
+        "Electronics"
       ]
     },
     {
       "names": [
         "shell",
         "bp",
-        "exxon",
         "exxonmobil",
         "mobil",
         "chevron",
@@ -520,6 +541,9 @@
           "earn": "5% fast food",
           "why": "Choose 'fast food' as Cash+ category"
         }
+      ],
+      "tags": [
+        "FastFood"
       ]
     },
     {
@@ -553,7 +577,8 @@
           "earn": "3x dining",
           "why": "3x on all dining worldwide"
         }
-      ]
+      ],
+      "tags": []
     },
     {
       "names": [
@@ -659,6 +684,11 @@
           "earn": "3x travel",
           "why": "Uber codes as travel for CSR 3x"
         }
+      ],
+      "tags": [
+        "AppleMerchant",
+        "Rideshare",
+        "Transit"
       ]
     },
     {
@@ -683,6 +713,10 @@
           "earn": "2% cash back",
           "why": "Flat-rate fallback"
         }
+      ],
+      "tags": [
+        "Rideshare",
+        "Transit"
       ]
     },
     {
@@ -719,6 +753,9 @@
           "earn": "3x dining",
           "why": "3x on restaurant-coded delivery"
         }
+      ],
+      "tags": [
+        "OnlineShopping"
       ]
     },
     {
@@ -776,6 +813,9 @@
           "earn": "3x phone plans",
           "why": "3x on phone plans, no annual fee"
         }
+      ],
+      "tags": [
+        "ATT"
       ]
     },
     {
@@ -803,6 +843,9 @@
           "earn": "3x phone plans",
           "why": "3x phone plans, solid no-fee backup"
         }
+      ],
+      "tags": [
+        "AppleMerchant"
       ]
     },
     {
@@ -895,6 +938,9 @@
           "earn": "5% internet/phone",
           "why": "5% on cable/internet/phone for business"
         }
+      ],
+      "tags": [
+        "HomeUtilities"
       ]
     },
     {
@@ -932,6 +978,9 @@
           "earn": "2% cash back",
           "why": "Flat-rate backup"
         }
+      ],
+      "tags": [
+        "InternetTV"
       ]
     },
     {
@@ -958,6 +1007,9 @@
           "earn": "5x flights via Amex Travel",
           "why": "If booking Apple TV+ travel bundles"
         }
+      ],
+      "tags": [
+        "Apple"
       ]
     },
     {
@@ -985,6 +1037,9 @@
           "earn": "5% if chosen",
           "why": "Furniture is an eligible Custom Cash category"
         }
+      ],
+      "tags": [
+        "Furniture"
       ]
     },
     {
@@ -1009,6 +1064,9 @@
           "earn": "2% cash back",
           "why": "Flat-rate fallback"
         }
+      ],
+      "tags": [
+        "Furniture"
       ]
     },
     {
@@ -1038,6 +1096,10 @@
           "earn": "1.5% cash back",
           "why": "Fallback"
         }
+      ],
+      "tags": [
+        "Clothing",
+        "DepartmentStore"
       ]
     },
     {
@@ -1063,6 +1125,9 @@
           "earn": "2% cash back",
           "why": "Flat-rate backup"
         }
+      ],
+      "tags": [
+        "DepartmentStore"
       ]
     },
     {
@@ -1088,6 +1153,9 @@
           "earn": "1.5% cash back",
           "why": "General fallback"
         }
+      ],
+      "tags": [
+        "DepartmentStore"
       ]
     },
     {
@@ -1152,6 +1220,9 @@
           "earn": "3x travel",
           "why": "3x on hotels, no annual fee"
         }
+      ],
+      "tags": [
+        "Hotel"
       ]
     },
     {
@@ -1203,6 +1274,9 @@
           "earn": "3x dining & grocery",
           "why": "Earns Aeroplan pts redeemable on Air Canada + Star Alliance"
         }
+      ],
+      "tags": [
+        "Airline"
       ]
     },
     {
@@ -1235,6 +1309,9 @@
           "earn": "3x travel",
           "why": "3x on car rentals, no annual fee"
         }
+      ],
+      "tags": [
+        "CarRental"
       ]
     },
     {
@@ -1275,6 +1352,10 @@
           "earn": "10x hotels via C1 portal",
           "why": "Book direct in C1 portal for 10x"
         }
+      ],
+      "tags": [
+        "Airline",
+        "Hotel"
       ]
     },
     {
@@ -1315,6 +1396,9 @@
           "earn": "3x travel",
           "why": "Transit = travel for CSR"
         }
+      ],
+      "tags": [
+        "Transit"
       ]
     },
     {
@@ -1351,6 +1435,9 @@
           "earn": "1.5% cash back",
           "why": "General fallback"
         }
+      ],
+      "tags": [
+        "Fitness"
       ]
     },
     {
@@ -1381,6 +1468,10 @@
           "earn": "3x dining",
           "why": "Theaters sometimes code as dining"
         }
+      ],
+      "tags": [
+        "Entertainment",
+        "MovieTheater"
       ]
     },
     {
@@ -1411,14 +1502,15 @@
           "earn": "3x or dining-coded",
           "why": "Some events code as dining"
         }
+      ],
+      "tags": [
+        "Entertainment"
       ]
     },
     {
       "names": [
         "costco gas",
-        "bj's wholesale",
-        "bj's gas",
-        "sam's club gas"
+        "costco gasoline"
       ],
       "cat": "Gas",
       "icon": "\u26fd",
@@ -1438,6 +1530,10 @@
           "earn": "5% if chosen",
           "why": "5% if gas is your top category"
         }
+      ],
+      "tags": [
+        "CostcoGas",
+        "Wholesale"
       ]
     },
     {
@@ -1470,6 +1566,9 @@
           "earn": "2% cash back",
           "why": "Reliable flat-rate for SaaS/cloud spend"
         }
+      ],
+      "tags": [
+        "OnlineShopping"
       ]
     },
     {
@@ -1609,6 +1708,9 @@
           "earn": "5% if top category",
           "why": "5% when dining is your top monthly spend"
         }
+      ],
+      "tags": [
+        "FastFood"
       ]
     },
     {
@@ -1895,6 +1997,84 @@
           "card": "Capital One SavorOne",
           "earn": "3% grocery",
           "why": "3% on grocery stores, no annual fee"
+        }
+      ]
+    },
+    {
+      "names": [
+        "bj's wholesale",
+        "bj's gas",
+        "bjs"
+      ],
+      "cat": "Gas",
+      "icon": "\u26fd",
+      "tags": [
+        "Wholesale"
+      ],
+      "recs": [
+        {
+          "card": "Sam's Club MC",
+          "earn": "5% on gas",
+          "why": "5% gas anywhere (up to $6K/yr)"
+        },
+        {
+          "card": "Citi Costco Visa",
+          "earn": "4% on gas",
+          "why": "4% at non-Costco gas"
+        }
+      ]
+    },
+    {
+      "names": [
+        "exxon",
+        "mobil",
+        "exxonmobil",
+        "exxon mobil"
+      ],
+      "cat": "Gas",
+      "icon": "\u26fd",
+      "tags": [
+        "AppleMerchant"
+      ],
+      "recs": [
+        {
+          "card": "Sam's Club MC",
+          "earn": "5% on gas",
+          "why": "5% gas anywhere (up to $6K/yr)"
+        },
+        {
+          "card": "Citi Costco Visa",
+          "earn": "4% on gas",
+          "why": "4% at non-Costco gas"
+        },
+        {
+          "card": "Apple Card",
+          "earn": "3% (Apple Pay)",
+          "why": "Exxon/Mobil is an Apple Card 3% partner"
+        }
+      ]
+    },
+    {
+      "names": [
+        "ouc",
+        "orlando utilities commission",
+        "orlando utilities"
+      ],
+      "cat": "Utilities",
+      "icon": "\u26a1",
+      "tags": [
+        "HomeUtilities"
+      ],
+      "recs": [
+        {
+          "card": "US Bank Cash+",
+          "earn": "5% (if chosen)",
+          "why": "Pick Home utilities as a 5% category"
+        },
+        {
+          "card": "Wells Fargo Active Cash",
+          "earn": "2% cash back",
+          "why": "Flat-rate backup"
         }
       ]
     }

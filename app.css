@@ -485,3 +485,31 @@ header {
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.success { border-color: rgba(74,229,162,.5); color: var(--accent); }
 .toast.error { border-color: rgba(255,107,107,.4); color: var(--danger); }
+
+/* ── Optimizer (engine-ranked results, Insights optimizer, wallet meta) ── */
+.amt-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: var(--rSm); padding: 8px 12px; margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+.amt-bar label { font-weight: 600; color: var(--text); }
+.amt-dollar { color: var(--muted); }
+#amt-input { width: 90px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 8px; color: var(--text); padding: 6px 8px; font-size: 14px; }
+.amt-hint { flex-basis: 100%; font-size: 11px; color: var(--muted2); }
+.eff-pct { margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(74,229,162,.1); padding: 1px 7px; border-radius: 99px; }
+.res-note { font-size: 11px; color: var(--gold); margin-top: 3px; }
+.owner-badge { margin-left: 6px; font-size: 10px; font-weight: 600; color: var(--accent2); background: rgba(123,110,246,.14); padding: 2px 7px; border-radius: 99px; vertical-align: middle; }
+.skip-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rSm); padding: 8px 12px; margin-bottom: 12px; }
+.skip-item { font-size: 12px; color: var(--muted); padding: 3px 0; }
+.opt-section .opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt-item { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--muted2); border-radius: var(--rSm); padding: 10px 12px; font-size: 13px; }
+.opt-item.ok { border-left-color: var(--accent); }
+.opt-item.warn { border-left-color: var(--gold); }
+.opt-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.opt-btn { flex-shrink: 0; background: var(--surface3); color: var(--text); border: 1px solid var(--border2); border-radius: 99px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+.opt-bar { height: 5px; background: var(--surface3); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.opt-bar > div { height: 100%; background: var(--accent); }
+.opt-pick { margin-top: 8px; }
+.opt-pick-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.opt-select { background: var(--surface2); color: var(--text); border: 1px solid var(--border2); border-radius: 8px; padding: 6px 8px; font-size: 13px; max-width: 100%; margin: 0 4px 4px 0; }
+.mc-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.meta-chip { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+.meta-chip.on { color: var(--accent); border-color: rgba(74,229,162,.4); }
+.meta-chip.on.warn { color: var(--gold); border-color: rgba(255,209,102,.4); }
+.my-card-item.retired { opacity: .55; }

@@ -1,7 +1,8 @@
 import { state } from './state.js';
 import { escHtml, escAttr, escJs, switchTab, haptic } from './ui.js';
 import { loadS, saveS } from './storage.js';
-import { allWalletCards } from './cards.js';
+import { allWalletCards, activeWalletCards } from './cards.js';
+import { optimizerReady, walletSectionHTML, heroHTML, amountBarHTML, pseudoEntry, recordSpend, bestFor, currentAmount } from './optimize.js';
 
 export function norm(s) { return s.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim(); }
 
@@ -43,7 +44,8 @@ export function fuzzyScore(query, candidate) {
   if (qWords.some(w => cWords.some(cw => cw.startsWith(w) || w.startsWith(cw)))) return 0.75;
   const tSim = trigramSim(q, c);
   if (tSim > 0.4) return tSim * 0.8;
-  if (q.length <= 8) {
+  // Typo tolerance only when the first letter matches — avoids e.g. "geico" → "orlando utilities"
+  if (q.length <= 8 && q[0] === c[0]) {
     const lev = levenshtein(q, c.slice(0, q.length + 4));
     const levSim = 1 - lev / Math.max(q.length, c.length);
     if (levSim > 0.5) return levSim * 0.7;
@@ -90,13 +92,16 @@ function recHTML(rank, r, isBest, inWallet, walletNames, cat = '', vendor = '') 
 
 export function logCardTap(el, card, cat, vendor) {
   haptic(15);
+  const amount = currentAmount();
+  const logged = recordSpend({ cardId: el.dataset.cardId, pool: el.dataset.pool, amount, vendor });
   el.classList.add('card-tapped');
   setTimeout(() => el.classList.remove('card-tapped'), 1800);
   let taps = loadS('sr_taps', []);
   taps.unshift({ card, cat, vendor, ts: Date.now() });
   saveS('sr_taps', taps.slice(0, 500));
   // Import showToast lazily to avoid circular at module init
-  import('./ui.js').then(({ showToast }) => showToast(`✓ ${card} logged for ${cat || vendor}`, 'success'));
+  import('./ui.js').then(({ showToast }) => showToast(`✓ ${card} logged for ${cat || vendor}${logged ? ` — $${amount.toFixed(2)} counted toward caps` : ''}`, 'success'));
+  if (logged) setTimeout(() => rerankForAmount(true), 400);
 }
 
 // ── Recent searches ────────────────────────────────────────────────────────
@@ -263,8 +268,20 @@ export function renderResults(vendor, entry) {
     const catIcon  = generic ? generic.icon  : '💳';
     const catTip   = generic ? generic.tip   : 'No specific vendor match. For unknown merchants, a flat-rate card gives the most reliable return.';
 
+    if (optimizerReady()) {
+      const pe = pseudoEntry(vendor, catName);
+      const ws = walletSectionHTML(pe, catName, vendor, currentAmount());
+      let h = heroHTML(ws.hero, catName, vendor) + amountBarHTML();
+      h += `<div class="results-hdr">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px;">No exact match for "<strong style="color:var(--text);">${escHtml(vendor)}</strong>"</div>
+        <div>${catIcon} Best cards for <strong>${escHtml(catName)}</strong></div></div>`;
+      h += `<div class="wallet-note">★ Ranked from your wallet by effective return</div>` + ws.html;
+      h += `<div class="tip-box">💡 ${escHtml(catTip)}</div>`;
+      finishResults(res, h, vendor, null);
+      return;
+    }
     const hasWallet = state.myCardIds.length > 0 || state.customCards.length > 0;
-    const wallet     = hasWallet ? allWalletCards() : [];
+    const wallet     = hasWallet ? activeWalletCards() : [];
     const walletNames = hasWallet ? new Set(wallet.map(c => c.name)) : null;
 
     const heroRec = hasWallet ? catRecs.find(r => walletNames.has(r.card)) : null;
@@ -309,10 +326,25 @@ export function renderResults(vendor, entry) {
     document.getElementById('search-wrap').style.display = 'none';
     return;
   }
-  const hasWallet = state.myCardIds.length > 0 || state.customCards.length > 0;
-  const wallet = hasWallet ? allWalletCards() : [];
-  const walletNames = hasWallet ? new Set(wallet.map(c => c.name)) : null;
   const eCat = entry.cat, eVendor = entry.names[0];
+  if (optimizerReady()) {
+    const ws = walletSectionHTML(entry, eCat, eVendor, currentAmount());
+    const walletNames = new Set(activeWalletCards().map(c => c.name));
+    let h = heroHTML(ws.hero, eCat, eVendor) + amountBarHTML();
+    h += `<div class="results-hdr">Best cards for <strong>${escHtml(entry.names[0])}</strong> <span style="font-size:11px;color:var(--muted)">(${entry.cat})</span></div>`;
+    h += `<div class="wallet-note">★ Ranked from your wallet by effective return — caps, your category picks &amp; this quarter's rotation included</div>` + ws.html;
+    const unowned = entry.recs.filter(r => !walletNames.has(r.card));
+    if (unowned.length) {
+      h += `<div class="sec-divider">Other cards that earn well here — not in your wallet</div>`;
+      for (const r of unowned) h += recHTML(null, r, false, false, walletNames, eCat, eVendor);
+    }
+    h += `<div class="tip-box">💡 Verify category coding on your first statement — some merchants code unexpectedly. <button onclick="openDisclaimer()" style="background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;">Full disclaimer →</button></div>`;
+    finishResults(res, h, vendor, entry);
+    return;
+  }
+  const hasWallet = state.myCardIds.length > 0 || state.customCards.length > 0;
+  const wallet = hasWallet ? activeWalletCards() : [];
+  const walletNames = hasWallet ? new Set(wallet.map(c => c.name)) : null;
 
   // Find best owned card for the quick-answer hero
   let heroRec = hasWallet ? entry.recs.find(r => walletNames.has(r.card)) : null;
@@ -373,11 +405,37 @@ export function renderResults(vendor, entry) {
   addRecent(canonical, entry.names[0]);
 }
 
+let _last = null;
+function finishResults(res, h, vendor, entry) {
+  const prevAmt = document.getElementById('amt-input')?.value || '';
+  res.innerHTML = h;
+  const amt = document.getElementById('amt-input');
+  if (amt && prevAmt && _last?.vendor === vendor) amt.value = prevAmt;
+  _last = { vendor, entry };
+  document.getElementById('back-search').classList.add('show');
+  document.getElementById('search-wrap').style.display = 'none';
+  if (entry) {
+    const canonical = entry.names[0].charAt(0).toUpperCase() + entry.names[0].slice(1);
+    addRecent(canonical, entry.names[0]);
+  }
+}
+
+// Re-rank the current results (after entering an amount or logging spend)
+export function rerankForAmount(clearAmount = false) {
+  if (!_last) return;
+  const amt = document.getElementById('amt-input');
+  if (amt && clearAmount) amt.value = '';
+  renderResults(_last.vendor, _last.entry);
+}
+
 export function lookup() {
   const v = document.getElementById('vendorInput').value.trim();
   if (!v) return;
   document.getElementById('suggestions').style.display = 'none';
-  renderResults(v, findBestVendor(v));
+  // A weak fuzzy hit shouldn't beat an explicit generic category (e.g. "Geico" → insurance, not "duke energy")
+  const best = searchVendors(v)[0];
+  const useVendor = best && (best.score >= 0.85 || !findGenericCat(v));
+  renderResults(v, useVendor ? best.entry : null);
 }
 
 export function clearSearch() {
@@ -434,11 +492,13 @@ const QUICK_BILLS = [
 ];
 
 export function buildQuick() {
-  const wallet = allWalletCards();
+  const wallet = activeWalletCards();
   const walletNames = new Set(wallet.map(c => c.name));
 
   function bestEarn(vendorKey) {
     const entry = findBestVendor(vendorKey);
+    const best = bestFor(entry);
+    if (best) return `${best.card.name.replace(/^(Amex|Chase|Citi|Capital One|Wells Fargo|US Bank|BofA) /, '')} · ${best.pct}%`;
     if (!entry?.recs?.length) return '';
     // Show best card the user owns; fall back to catalog's top pick
     const match = wallet.length
