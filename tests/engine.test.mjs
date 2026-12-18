@@ -128,3 +128,11 @@ test('Ties prefer an uncapped card (Costco: Citi Costco over BofA quarterly buck
   assert.equal(top(r).pct, 2);
   assert.notEqual(top(r).baseId, 'bofa_custom');
 });
+
+test('Capital One Savor (ex-Quicksilver) earns 3% dining, not at Walmart', () => {
+  const w = [...wallet({ amex_gold: { retired: true } }).filter(c => c.id !== 'c1_qs'), { id: 'c1_savorone', baseId: 'c1_savorone', name: 'Savor', meta: {} }];
+  const d = rankWallet(w, V('olive garden'), ctx()).ranked.find(x => x.baseId === 'c1_savorone');
+  assert.equal(d.pct, 3);
+  const wm = rankWallet(w, V('walmart'), ctx()).ranked.find(x => x.baseId === 'c1_savorone');
+  assert.equal(wm.pct, 1);
+});
