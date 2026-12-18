@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-18",
     "note": "Machine-readable earn rules used by js/engine.js to rank wallet cards. Rates are % cash back or points per $; points are converted to cents with the currency's cpp. Verify against issuer terms \u2014 they change."
   },
   "currencies": {
@@ -104,6 +104,11 @@
         "Utilities",
         "HomeUtilities",
         "InternetTV"
+      ],
+      "2027-Q1": [
+        "Grocery",
+        "HomeImprovement",
+        "DepartmentStore"
       ]
     }
   },
@@ -824,6 +829,60 @@
             "Travel",
             "Airline",
             "Hotel"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "c1_savorone": {
+      "currency": "cash",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Entertainment",
+            "MovieTheater",
+            "Streaming"
+          ],
+          "rate": 3
+        },
+        {
+          "on": [
+            "Grocery"
+          ],
+          "notOn": [
+            "Superstore",
+            "Wholesale"
+          ],
+          "rate": 3
+        }
+      ]
+    },
+    "c1_savor": {
+      "currency": "cash",
+      "network": "Mastercard",
+      "base": 1,
+      "rules": [
+        {
+          "on": [
+            "Dining",
+            "FastFood",
+            "Entertainment",
+            "MovieTheater",
+            "Streaming"
+          ],
+          "rate": 4
+        },
+        {
+          "on": [
+            "Grocery"
+          ],
+          "notOn": [
+            "Superstore",
+            "Wholesale"
           ],
           "rate": 3
         }

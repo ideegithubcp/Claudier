@@ -552,7 +552,7 @@
     },
     {
       "id": "c1_savor",
-      "name": "Capital One Savor",
+      "name": "Capital One Savor (legacy $95 version)",
       "issuer": "Capital One",
       "af": 95,
       "color": "#D03027",
@@ -565,7 +565,7 @@
     },
     {
       "id": "c1_savorone",
-      "name": "Capital One SavorOne",
+      "name": "Capital One Savor",
       "issuer": "Capital One",
       "af": 0,
       "color": "#D03027",

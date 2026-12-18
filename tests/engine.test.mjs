@@ -14,6 +14,7 @@ const ids = ['bofa_custom', 'apple', 'wf_active', 'wf_auto', 'bilt_blue', 'amex_
 const wallet = (meta = {}) => ids.map(id => ({ id, baseId: id.split('#')[0], name: id, meta: meta[id] || (id.includes('#') ? { owner: 'Vimala' } : {}) }));
 const NOV = new Date(2026, 10, 29);
 const JAN = new Date(2027, 0, 10);
+const APR27 = new Date(2027, 3, 10);
 const ctx = (extra = {}) => ({ rules, choices: {}, spend: [], now: NOV, ...extra });
 const top = (r) => r.ranked[0];
 
@@ -117,14 +118,32 @@ test('Keep-alive alert clears once charged this month', () => {
 });
 
 test('Unknown rotating quarter is flagged, not guessed', () => {
-  const a = walletAlerts(wallet(), ctx({ now: JAN }));
+  const a = walletAlerts(wallet(), ctx({ now: APR27 }));
   const rot = a.find(x => x.type === 'rotating');
   assert.equal(rot.cats, undefined);
-  assert.equal(periodKey('quarter', JAN), '2027-Q1');
+  assert.equal(periodKey('quarter', APR27), '2027-Q2');
 });
 
 test('Ties prefer an uncapped card (Costco: Citi Costco over BofA quarterly bucket)', () => {
   const r = rankWallet(wallet(), V('costco'), ctx());
   assert.equal(top(r).pct, 2);
   assert.notEqual(top(r).baseId, 'bofa_custom');
+});
+
+test('Capital One Savor (ex-Quicksilver) earns 3% dining, not at Walmart', () => {
+  const w = [...wallet({ amex_gold: { retired: true } }).filter(c => c.id !== 'c1_qs'), { id: 'c1_savorone', baseId: 'c1_savorone', name: 'Savor', meta: {} }];
+  const d = rankWallet(w, V('olive garden'), ctx()).ranked.find(x => x.baseId === 'c1_savorone');
+  assert.equal(d.pct, 3);
+  const wm = rankWallet(w, V('walmart'), ctx()).ranked.find(x => x.baseId === 'c1_savorone');
+  assert.equal(wm.pct, 1);
+});
+
+test('Discover Q1 2027: 5% grocery once activated (beats Custom Cash only after its cap)', () => {
+  const JAN27 = new Date(2027, 0, 15);
+  const choices = { discover: { activated: { '2027-Q1': true } } };
+  const r = rankWallet(wallet({ amex_gold: { retired: true } }), V('home depot'), ctx({ now: JAN27, choices }));
+  assert.equal(top(r).baseId, 'discover');
+  assert.equal(top(r).pct, 5);
+  const off = rankWallet(wallet({ amex_gold: { retired: true } }), V('home depot'), ctx({ now: JAN27 }));
+  assert.ok(off.ranked.find(x => x.baseId === 'discover').notes.some(n => /Activate 2027-Q1/.test(n)));
 });
