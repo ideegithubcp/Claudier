@@ -104,6 +104,11 @@
         "Utilities",
         "HomeUtilities",
         "InternetTV"
+      ],
+      "2027-Q1": [
+        "Grocery",
+        "HomeImprovement",
+        "DepartmentStore"
       ]
     }
   },
